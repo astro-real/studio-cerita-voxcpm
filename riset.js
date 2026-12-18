@@ -122,7 +122,7 @@ Format: {${awal ? '' : '"seri":"nama seri","tokoh":[{"id":"nama","baju":"#hex","
             obrolan.push({ role: 'assistant', content: jawab }, { role: 'user', content: `Perbaiki: ${e.message}. Kirim JSON lengkap saja.` });
             throw e;
           }
-        } catch (e) { pesan = e.message; console.log(`${p.nama}/${model} percobaan ${coba} gagal: ${pesan}`); if (/HTTP (401|403|404)/.test(pesan)) break; }
+        } catch (e) { pesan = e.message + (e.cause ? ' | sebab: ' + (e.cause.code || e.cause.message) : ''); console.log(`${p.nama}/${model} percobaan ${coba} gagal: ${pesan}`); if (/HTTP (401|403|404)/.test(pesan)) break; }
       }
       if (d) break;
     }

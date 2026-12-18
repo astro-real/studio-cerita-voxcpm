@@ -8,8 +8,8 @@ on:
       suara:
         description: "Mesin suara"
         type: choice
-        options: [voxcpm, edge]
-        default: voxcpm
+        options: [elevenlabs, voxcpm, edge]
+        default: elevenlabs
 permissions:
   contents: write
 concurrency:
@@ -28,16 +28,16 @@ jobs:
           npm install
           pipx install edge-tts
       - uses: actions/setup-python@v5
-        if: inputs.suara != 'edge'
+        if: inputs.suara == 'voxcpm'
         with:
           python-version: "3.11"
       - uses: actions/cache@v4
-        if: inputs.suara != 'edge'
+        if: inputs.suara == 'voxcpm'
         with:
           path: ~/.cache/huggingface
           key: model-voxcpm2
       - name: Pasang VoxCPM (CPU)
-        if: inputs.suara != 'edge'
+        if: inputs.suara == 'voxcpm'
         run: |
           # torch dipatok: versi terbaru tidak cocok dengan voxcpm (torch.jit.script hilang)
           pip install "torch==2.7.1" "torchaudio==2.7.1" --index-url https://download.pytorch.org/whl/cpu
@@ -52,7 +52,8 @@ jobs:
         run: node riset.js
       - name: Render
         env:
-          MESIN_SUARA: ${{ inputs.suara != 'edge' && 'voxcpm' || 'edge' }}
+          MESIN_SUARA: ${{ inputs.suara }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           VOXCPM_MENIT: "45"
         run: node render.js "$NASKAH"
       - uses: actions/upload-artifact@v4

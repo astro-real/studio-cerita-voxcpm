@@ -48,6 +48,24 @@ async function bacakan(teks, voice, dir) {
   throw new Error('Suara gagal: ' + pesan);
 }
 
+// ElevenLabs (MESIN_SUARA=elevenlabs): suara per tokoh lewat API, adegan yang gagal memakai Edge-TTS
+async function elevenlabs(teks, tokoh, keluar) {
+  const wanita = /Gadis/.test((tokoh && tokoh.suara) || '');
+  const voice = tokoh?.elevenVoice || (wanita ? process.env.ELEVEN_VOICE_WANITA || 'EXAVITQu4vr4xnSDxMaL' : process.env.ELEVEN_VOICE_PRIA || 'pNInz6obpgDQGcFmaJgB');
+  let pesan;
+  for (let coba = 1; coba <= 3; coba++) {
+    try {
+      const r = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${voice}?output_format=mp3_44100_128`, {
+        method: 'POST', headers: { 'xi-api-key': process.env.ELEVENLABS_API_KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text: teks, model_id: process.env.ELEVEN_MODEL || 'eleven_multilingual_v2', language_code: 'id', voice_settings: { stability: 0.4, similarity_boost: 0.75, style: 0.35, speed: 1.05 } }),
+        signal: AbortSignal.timeout(60000) });
+      if (!r.ok) { pesan = `HTTP ${r.status}: ${(await r.text()).slice(0, 200)}`; if ([401, 402, 403, 422].includes(r.status)) break; throw new Error(pesan); }
+      fs.writeFileSync(keluar, Buffer.from(await r.arrayBuffer())); return keluar;
+    } catch (e) { pesan = e.message + (e.cause ? ' | ' + (e.cause.code || e.cause.message) : ''); await new Promise(r => setTimeout(r, 1500 * coba)); }
+  }
+  console.log('ElevenLabs gagal: ' + pesan); return null;
+}
+
 (async () => {
   if (!file) throw new Error('Pakai: node render.js cerita.json');
   const data = JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -74,6 +92,13 @@ async function bacakan(teks, voice, dir) {
     } catch (e) { console.log('VoxCPM gagal, semua adegan memakai Edge-TTS:', e.message); }
     kerja.forEach((k, i) => { if (fs.existsSync(k.keluar)) vox[i] = k.keluar; });
     console.log(`Suara VoxCPM: ${Object.keys(vox).length}/${kerja.length} adegan`);
+  }
+  if (!bisu && (process.env.MESIN_SUARA || data.mesinSuara) === 'elevenlabs' && process.env.ELEVENLABS_API_KEY) {
+    for (const [i, a] of data.adegan.entries()) {
+      const h = await elevenlabs(a.teks.replace(/[()]/g, ''), data.tokoh.find(t => t.id === a.bicara) || data.tokoh[0], path.join(tmp, `el${i}.mp3`));
+      if (h) vox[i] = h; else if (!process.env.ELEVEN_LANJUT) { console.log('Sisa adegan memakai Edge-TTS'); break; }
+    }
+    console.log(`Suara ElevenLabs: ${Object.keys(vox).length}/${data.adegan.length} adegan`);
   }
   const lama = [], daftar = [];
   const jeda = (d, out) => ff(['-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=mono', '-t', String(d), out]);

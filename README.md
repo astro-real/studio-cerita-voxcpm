@@ -10,6 +10,7 @@ Mau ganti cerita sekarang: hapus semua file di folder cerita/.
 Settings > Secrets and variables > Actions > New repository secret:
 - `XKIRO_API_KEY` (utama, model deepseek/deepseek-v4.1-flash-1214)
 - `FREEMODEL_API_KEY` (cadangan)
+- `ELEVENLABS_API_KEY` (suara ElevenLabs; model & suara bisa diganti lewat ELEVEN_MODEL, ELEVEN_VOICE_PRIA, ELEVEN_VOICE_WANITA)
 
 Repo ini publik: jangan menaruh key di file, hanya di Secrets.
 Suara memakai VoxCPM2 (butuh runner 16 GB, tersedia untuk repo publik). Pilih `edge` di kolom suara untuk Edge-TTS.

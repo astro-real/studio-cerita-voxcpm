@@ -49,6 +49,7 @@ async function bacakan(teks, voice, dir) {
 }
 
 // ElevenLabs (MESIN_SUARA=elevenlabs): suara per tokoh lewat API, adegan yang gagal memakai Edge-TTS
+const MODEL_EL = process.env.ELEVEN_MODEL || 'eleven_v4';
 async function elevenlabs(teks, tokoh, keluar) {
   const wanita = /Gadis/.test((tokoh && tokoh.suara) || '');
   const voice = tokoh?.elevenVoice || (wanita ? process.env.ELEVEN_VOICE_WANITA || 'EXAVITQu4vr4xnSDxMaL' : process.env.ELEVEN_VOICE_PRIA || 'pNInz6obpgDQGcFmaJgB');
@@ -57,7 +58,7 @@ async function elevenlabs(teks, tokoh, keluar) {
     try {
       const r = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${voice}?output_format=mp3_44100_128`, {
         method: 'POST', headers: { 'xi-api-key': process.env.ELEVENLABS_API_KEY, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ text: teks, model_id: process.env.ELEVEN_MODEL || 'eleven_multilingual_v2', language_code: 'id', voice_settings: { stability: 0.4, similarity_boost: 0.75, style: 0.35, speed: 1.05 } }),
+        body: JSON.stringify({ text: teks, model_id: MODEL_EL, language_code: 'id', voice_settings: /v[34]/.test(MODEL_EL) ? { stability: 0.5 } : { stability: 0.4, similarity_boost: 0.75, style: 0.35, speed: 1.05 } }),
         signal: AbortSignal.timeout(60000) });
       if (!r.ok) { pesan = `HTTP ${r.status}: ${(await r.text()).slice(0, 200)}`; if ([401, 402, 403, 422].includes(r.status)) break; throw new Error(pesan); }
       fs.writeFileSync(keluar, Buffer.from(await r.arrayBuffer())); return keluar;

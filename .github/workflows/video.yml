@@ -1,0 +1,71 @@
+name: Buat Video
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: "Nama model (kosongkan = pilih otomatis)"
+        required: false
+      suara:
+        description: "Mesin suara"
+        type: choice
+        options: [voxcpm, edge]
+        default: voxcpm
+permissions:
+  contents: write
+concurrency:
+  group: buat-video
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Pasang paket
+        run: |
+          npm install
+          pipx install edge-tts
+      - uses: actions/setup-python@v5
+        if: inputs.suara != 'edge'
+        with:
+          python-version: "3.11"
+      - uses: actions/cache@v4
+        if: inputs.suara != 'edge'
+        with:
+          path: ~/.cache/huggingface
+          key: model-voxcpm2
+      - name: Pasang VoxCPM (CPU)
+        if: inputs.suara != 'edge'
+        run: |
+          # torch dipatok: versi terbaru tidak cocok dengan voxcpm (torch.jit.script hilang)
+          pip install "torch==2.7.1" "torchaudio==2.7.1" --index-url https://download.pytorch.org/whl/cpu
+          pip install "torchcodec==0.5.*" --index-url https://download.pytorch.org/whl/cpu
+          pip install voxcpm soundfile
+          python -c "import torch; print('torch', torch.__version__, hasattr(torch.jit, 'script'))"
+      - name: Riset dan tulis naskah
+        env:
+          BANSOS_API_KEY: ${{ secrets.BANSOS_API_KEY }}
+          FREEMODEL_API_KEY: ${{ secrets.FREEMODEL_API_KEY }}
+          MODEL: ${{ inputs.model }}
+        run: node riset.js
+      - name: Render
+        env:
+          MESIN_SUARA: ${{ inputs.suara != 'edge' && 'voxcpm' || 'edge' }}
+          VOXCPM_MENIT: "45"
+        run: node render.js "$NASKAH"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video
+          path: |
+            hasil/*.mp4
+            hasil/*.txt
+      - name: Simpan naskah ke repo
+        run: |
+          git config user.name "studio-bot"
+          git config user.email "studio-bot@users.noreply.github.com"
+          git add cerita
+          git commit -m "Naskah baru: $(basename "$NASKAH")"
+          git pull --rebase
+          git push

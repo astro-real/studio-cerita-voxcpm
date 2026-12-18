@@ -1,0 +1,15 @@
+{
+  "merek": "ASTRO CERITA", "judulSeri": "SI JAGO MASAK", "penutup": "PART 1 • BERSAMBUNG", "latar": "kamar",
+  "tokoh": [
+    { "id": "dimas", "baju": "#ff7a45", "rambut": "#3b1f14", "gaya": "jambul", "suara": "id-ID-ArdiNeural" },
+    { "id": "ibu", "baju": "#8e6bd8", "rambut": "#2a9d8f", "gaya": "kerudung", "suara": "id-ID-GadisNeural" }
+  ],
+  "adegan": [
+    { "teks": "Semua orang mengira aku jago masak.", "potong": [ { "shot": "dekat", "ekspresi": "kaget", "efek": { "banner": "AKU HAMPIR KETAHUAN!" } }, { "shot": "sedang", "ekspresi": "senang" } ] },
+    { "teks": "Padahal aku belum pernah menyalakan kompor.", "ekspresi": "gugup", "potong": [ { "shot": "samping" }, { "shot": "dekat", "efek": { "meter": { "label": "PERCAYA DIRI", "dari": 90, "ke": 12 } } } ] },
+    { "teks": "Lalu ibu menyodorkan daftar masakan.", "tokoh": ["ibu", "dimas"], "narator": true, "potong": [ { "shot": "lebar", "ekspresi": "senang" }, { "shot": "kertas", "kertas": { "judul": "MENU ARISAN", "baris": ["1. Rendang", "2. Sate lilit", "3. Sup buntut", "4. Klepon"], "cap": "HARI INI" } } ] },
+    { "teks": "Kamu masak semua ini ya, Nak.", "bicara": "ibu", "tokoh": ["ibu"], "ekspresi": "senang", "potong": [ { "shot": "dekat" }, { "shot": "sedang" } ] },
+    { "teks": "Kepalaku langsung berputar.", "ekspresi": "pusing", "narator": true, "potong": [ { "shot": "dekat", "efek": { "tanya": true } }, { "shot": "dekat", "efek": { "abu": true } } ] },
+    { "teks": "Waktuku cuma satu jam!", "ekspresi": "kaget", "latar": "malam", "potong": [ { "shot": "sedang", "efek": { "jam": "00:59", "merah": true } } ] }
+  ]
+}

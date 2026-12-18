@@ -1,0 +1,31 @@
+<!doctype html><meta charset="utf-8">
+<style>
+html,body{margin:0;width:100vw;height:100vh;overflow:hidden;font-family:'Poppins','DejaVu Sans',sans-serif;font-weight:800}
+canvas{display:block}div{box-sizing:border-box}
+.t{position:fixed;left:0;right:0;text-align:center}
+.garis{-webkit-text-stroke:1.6vw #14081f;paint-order:stroke fill}
+#merek{position:fixed;left:4vw;top:5vh;color:#fff;font-size:4.6vw}
+#kap{bottom:24vh;padding:0 8vw;font-size:6.2vw;color:#fff;line-height:1.25}
+#kap b{color:#ffd23f}
+#banner{top:11vh;display:none}
+#banner span{display:inline-block;background:#e5383b;color:#fff;font-size:5.6vw;padding:1.5vw 5vw;transform:rotate(-2deg)}
+#meter{top:12vh;left:20vw;right:20vw;display:none;color:#fff;font-size:4.5vw}
+#meter i{display:block;height:4vw;background:#fff;border:.8vw solid #14081f;border-radius:4vw;overflow:hidden}
+#meter u{display:block;height:100%;background:#e5383b}
+#tanya{position:fixed;inset:0;display:none}
+#tanya span{position:absolute;color:#d90452;font-size:11vw;-webkit-text-stroke:1vw #fff;paint-order:stroke fill}
+#jam{top:14vh;display:none}
+#jam span{background:#111;color:#ff3b3b;font-size:12vw;padding:1vw 5vw;border-radius:2vw}
+#akhir{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;background:repeating-conic-gradient(from 0deg at 50% 45%,#ffd23f 0 10deg,#ffe680 10deg 20deg)}
+#akhir h1{font-size:14vw;color:#fff;margin:0 6vw;text-align:center;line-height:1.05}
+#akhir p{background:#c1121f;color:#fff;font-size:5vw;padding:1.5vw 5vw}
+</style>
+<div id="merek" class="garis"></div>
+<div id="banner" class="t"><span></span></div>
+<div id="meter" class="t"><div class="garis"></div><i><u></u></i></div>
+<div id="tanya" class="garis"></div>
+<div id="jam" class="t"><span></span></div>
+<div id="kap" class="t garis"></div>
+<div id="akhir"><h1 class="garis"></h1><p></p></div>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+<script type="module" src="/scene.js"></script>

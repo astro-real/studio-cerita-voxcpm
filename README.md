@@ -8,7 +8,7 @@ Mau ganti cerita sekarang: hapus semua file di folder cerita/.
 
 ## Siapkan sekali
 Settings > Secrets and variables > Actions > New repository secret:
-- `BANSOS_API_KEY` (utama, sampai 25 Des)
+- `XKIRO_API_KEY` (utama, model deepseek/deepseek-v4.1-flash-1214)
 - `FREEMODEL_API_KEY` (cadangan)
 
 Repo ini publik: jangan menaruh key di file, hanya di Secrets.

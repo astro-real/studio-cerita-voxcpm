@@ -1,10 +1,10 @@
 // Riset -> naskah (FreeModel) -> cerita/sXX-partYY.json + hasil/sXX-partYY.txt
 const fs = require('fs'), { execFileSync } = require('child_process');
 
-// Penyedia model berurutan: bansos (utama, sampai 25 Des) lalu FreeModel (cadangan). Yang tanpa key dilewati.
+// Penyedia model berurutan: xkiro (utama) lalu FreeModel (cadangan). Yang tanpa key dilewati.
 const PENYEDIA = [
-  { nama: 'bansos', base: process.env.BANSOS_BASE || 'https://dkey.my.id/v1', key: process.env.BANSOS_API_KEY, otomatis: true,
-    model: process.env.BANSOS_MODEL || process.env.MODEL },
+  { nama: 'xkiro', base: process.env.XKIRO_BASE || 'https://api.xkiro.com/v1', key: process.env.XKIRO_API_KEY,
+    model: process.env.MODEL || process.env.XKIRO_MODEL || 'deepseek/deepseek-v4.1-flash-1214' },
   { nama: 'freemodel', base: process.env.FREEMODEL_BASE || 'https://freemodel.in/v1', key: process.env.FREEMODEL_API_KEY,
     model: process.env.FREEMODEL_MODEL || 'claude-haiku-5.5', cadangan: ['deepseek-v4.1-flash-1017', 'gpt-6-luna'] }, // glm-5.3-flash dan gpt-6.2-astra sedang maintenance
 ].filter(p => p.key);
@@ -75,7 +75,7 @@ function cekRender(obj) {
 const aturan = () => { const s = fs.readFileSync(`${__dirname}/SKILL.md`, 'utf8'); return s.slice(s.indexOf('## Aturan naskah'), s.indexOf('## Keterbatasan')); };
 
 (async () => {
-  if (!PENYEDIA.length) throw new Error('Isi secret BANSOS_API_KEY atau FREEMODEL_API_KEY');
+  if (!PENYEDIA.length) throw new Error('Isi secret XKIRO_API_KEY atau FREEMODEL_API_KEY');
   fs.mkdirSync('cerita', { recursive: true });
   const semua = fs.readdirSync('cerita').map(f => f.match(/^s(\d+)-part(\d+)\.json$/)).filter(Boolean)
     .map(m => ({ s: +m[1], p: +m[2], f: `cerita/${m[0]}` })).sort((a, b) => a.s - b.s || a.p - b.p);

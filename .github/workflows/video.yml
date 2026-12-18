@@ -46,8 +46,7 @@ jobs:
           python -c "import torch; print('torch', torch.__version__, hasattr(torch.jit, 'script'))"
       - name: Riset dan tulis naskah
         env:
-          BANSOS_API_KEY: ${{ secrets.BANSOS_API_KEY }}
-          BANSOS_BASE: ${{ vars.BANSOS_BASE }}
+          XKIRO_API_KEY: ${{ secrets.XKIRO_API_KEY }}
           FREEMODEL_API_KEY: ${{ secrets.FREEMODEL_API_KEY }}
           MODEL: ${{ inputs.model }}
         run: node riset.js

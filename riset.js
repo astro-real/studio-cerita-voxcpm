@@ -133,7 +133,7 @@ Format: {${awal ? '' : '"seri":"nama seri","tokoh":[{"id":"nama","baju":"#hex","
   const namaSeri = awal ? awal.namaSeri : d.seri.trim().slice(0, 40);
   fs.writeFileSync(`cerita/${nama}.json`, JSON.stringify({
     namaSeri, merek: MEREK, judulSeri: namaSeri.toUpperCase(), penutup: `PART ${n} • ${tamat ? 'TAMAT' : 'BERSAMBUNG'}`,
-    judul: d.judul, latar: 'kamar', tokoh: awal ? awal.tokoh : d.tokoh, adegan: d.adegan,
+    judul: d.judul, latar: 'kantor', tokoh: awal ? awal.tokoh : d.tokoh, adegan: d.adegan,
   }, null, 2));
   fs.mkdirSync('hasil', { recursive: true });
   fs.writeFileSync(`hasil/${nama}.txt`, [

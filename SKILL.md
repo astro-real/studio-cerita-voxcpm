@@ -20,7 +20,7 @@ Mesin render gratis: Three.js + Chrome headless + FFmpeg + Edge-TTS. Model tidak
 - Jangan ubah `scene.js`, `scene.html`, `render.js`. Hanya tulis JSON.
 - Field atas: `merek`, `judulSeri`, `penutup`, `latar` (bawaan), `tokoh[]`, `adegan[]`.
 - Tokoh: `id`, `baju`, `rambut` (warna hex), `gaya` (pendek/kuncir/jambul/kerudung), `suara` (id-ID-ArdiNeural pria, id-ID-GadisNeural wanita).
-- Adegan: `teks` (maks 12 kata, satu kalimat), `potong[]` (2-3 potongan kamera per adegan supaya dinamis), opsional `latar` (kelas/kamar/luar/malam), `tokoh[]`, `bicara` (id tokoh) atau `narator:true`, `ekspresi`.
+- Adegan: `teks` (maks 12 kata, satu kalimat), `potong[]` (2-3 potongan kamera per adegan supaya dinamis), opsional `latar` (kelas/kamar/luar/malam/kantor), `tokoh[]`, `bicara` (id tokoh) atau `narator:true`, `ekspresi`.
 - Potongan: `shot` (dekat/sedang/lebar/samping/kertas), `ekspresi` (biasa/senang/kaget/sedih/marah/gugup/pusing).
 - Efek per potongan: `banner:"TEKS"`, `meter:{label,dari,ke}`, `jam:"00:59"`, `tanya:true`, `abu:true`, `merah:true`.
 - Shot `kertas` butuh `kertas:{judul,baris[],cap}`.

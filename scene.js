@@ -165,6 +165,30 @@ const SET = {
     kotak(40, .1, 40, '#86c566', 0, -.05, 0, p, 0); kotak(2.2, .12, 30, '#d9c4a0', 0, 0, -4, p, 0);
     for (const x of [-4, -2.6, 3, 4.5]) { kotak(.25, 1.4, .25, '#8a5a3b', x, .7, -5 - Math.abs(x) * .4, p); bola(.95, '#3f9b52', x, 2, -5 - Math.abs(x) * .4, p, .06); }
   },
+  // Kantor bergaya blok/plastik ala game blok: lantai berpaku (studs), warna primer cerah, semua dari kotak
+  kantor(p) {
+    p.userData.langit = '#8fd3ff';
+    kotak(40, .2, 40, '#a3a2a5', 0, -.1, 0, p, 0); // baseplate
+    const pak = new THREE.InstancedMesh(new THREE.CylinderGeometry(.16, .16, .07, 14), toon('#b4b3b6'), 24 * 24), m4 = new THREE.Matrix4();
+    for (let i = 0; i < 24; i++) for (let j = 0; j < 24; j++) { m4.setPosition(-9.2 + i * .8, .035, -8.4 + j * .8 + 1.6); pak.setMatrixAt(i * 24 + j, m4); }
+    p.add(pak);
+    kotak(16, .12, 11, '#2f6fb3', 0, .06, -2.6, p, 0); // karpet kantor
+    kotak(16, 3.4, .3, '#f0f0f0', 0, 1.7, -7.9, p); // dinding belakang
+    for (const x of [-7.9, 7.9]) kotak(.3, 3.4, 11, '#e8e8e8', x, 1.7, -2.4, p);
+    for (const x of [-4.5, 0, 4.5]) { kotak(2.6, 1.7, .1, '#9bd9ff', x, 2.0, -7.7, p, .05); kotak(.12, 1.7, .12, '#f0f0f0', x, 2.0, -7.68, p, 0); }
+    kotak(4.2, 1.7, .1, '#ffffff', -4.2, 1.9, -7.7, p, .06); // papan tulis
+    kotak(.9, .7, .05, '#ff3b3b', -5.2, 2.0, -7.62, p, 0); kotak(.9, .7, .05, '#ffd426', -4.2, 2.0, -7.62, p, 0); kotak(.9, .7, .05, '#2ecc71', -3.2, 2.0, -7.62, p, 0);
+    const warna = ['#e74c3c', '#f1c40f', '#2ecc71', '#3498db'];
+    [[-3.6, -5.6], [0, -5.6], [3.6, -5.6], [-3.6, -3.2], [3.6, -3.2]].forEach(([x, z], i) => {
+      kotak(2.2, .14, 1.1, '#ffffff', x, 1.0, z, p); // meja
+      for (const dx of [-1, 1]) kotak(.14, 1, .9, warna[i % 4], x + dx, .5, z, p, .02);
+      kotak(.8, .5, .06, '#222', x, 1.42, z - .25, p, .02); kotak(.12, .26, .12, '#555', x, 1.2, z - .25, p, 0); kotak(.5, .04, .22, '#ddd', x, 1.09, z + .15, p, 0);
+      kotak(.7, .1, .7, warna[(i + 1) % 4], x, .62, z + 1.0, p); kotak(.7, .7, .1, warna[(i + 1) % 4], x, 1.0, z + 1.32, p); kotak(.1, .6, .1, '#444', x, .3, z + 1.0, p, .02);
+    });
+    kotak(2.6, .12, .8, '#8a5a3b', 6.9, .9, -2.0, p); kotak(1.2, 1.2, .08, '#ffd426', 7.8, 2.2, -4.0, p, .05); // meja bos + papan
+    for (const [x, z] of [[-7, -7], [7, -7], [-7, .5]]) { kotak(.7, .6, .7, '#a0522d', x, .3, z, p); bola(.6, '#3f9b52', x, 1.1, z, p, .05); }
+    for (const x of [-4, 0, 4]) for (const z of [-5.4, -2.2]) kotak(1.8, .08, .5, '#fffbd0', x, 3.3, z, p, 0);
+  },
   malam(p) { SET.luar(p); p.userData.langit = '#22285a'; bola(.6, '#fff3b0', 2.6, 5.4, -9, p); },
 };
 

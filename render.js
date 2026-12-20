@@ -3,7 +3,7 @@ const fs = require('fs'), path = require('path'), http = require('http'), os = r
 const { execFileSync, spawn } = require('child_process');
 
 const file = process.argv[2], bisu = process.argv.includes('--tanpa-suara');
-const SHOT = ['dekat', 'sedang', 'lebar', 'samping', 'kertas'], LATAR = ['kelas', 'kamar', 'luar', 'malam', 'kantor'];
+const SHOT = ['dekat', 'sedang', 'lebar', 'samping', 'kertas'], LATAR = ['kelas', 'kamar', 'luar', 'malam', 'kantor', 'desa', 'cafe', 'kolam', 'taman'];
 const GAYA = ['pendek', 'kuncir', 'jambul', 'kerudung'], HEX = /^#[0-9a-fA-F]{6}$/;
 const EKSPRESI = ['biasa', 'senang', 'kaget', 'sedih', 'marah', 'gugup', 'pusing'];
 

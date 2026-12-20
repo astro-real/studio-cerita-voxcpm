@@ -1,0 +1,6 @@
+[
+  { "id": "raka", "peran": "pemuda 20-an, ceroboh tapi berani, tokoh utama", "baju": "#ff7a45", "rambut": "#3b1f14", "gaya": "jambul", "suara": "id-ID-ArdiNeural", "deskripsiSuara": "Young Indonesian man, energetic, slightly panicky, expressive" },
+  { "id": "sari", "peran": "gadis 20-an berhijab, cerdas dan tenang, sahabat Raka", "baju": "#8e6bd8", "rambut": "#2a9d8f", "gaya": "kerudung", "suara": "id-ID-GadisNeural", "deskripsiSuara": "Young Indonesian woman, calm, smart, warm and clear voice" },
+  { "id": "pak-darman", "peran": "bapak 50-an, kepala desa sekaligus bos kantor, berwibawa dan pelit", "baju": "#2f6b3a", "rambut": "#555555", "gaya": "pendek", "suara": "id-ID-ArdiNeural", "deskripsiSuara": "Middle-aged Indonesian man, deep gruff authoritative voice, slow" },
+  { "id": "bu-lastri", "peran": "ibu 40-an, pemilik cafe, cerewet tapi penyayang, tahu banyak gosip desa", "baju": "#e75480", "rambut": "#2a1a12", "gaya": "kuncir", "suara": "id-ID-GadisNeural", "deskripsiSuara": "Middle-aged Indonesian woman, chatty, lively, slightly high-pitched" }
+]

@@ -1,11 +1,11 @@
 ---
 name: stickman-3d
-description: Membuat video cerita pendek vertikal 9:16 bergaya stickman 3D kartun (karakter 2D bergaris tebal yang berdiri di dunia 3D, wajah beranimasi halus, teks kata-demi-kata) dari naskah JSON, lengkap dengan suara. Pakai saat pengguna minta video stickman 3d, cerita kartun, atau video seperti Kacaverse.
+description: Membuat video cerita pendek vertikal 9:16 dengan avatar blok 3D ala Roblox di dunia 3D (kantor, desa, cafe, kolam, taman), wajah beranimasi halus, teks kata-demi-kata dari naskah JSON, lengkap dengan suara. Pakai saat pengguna minta video stickman 3d, cerita kartun, atau video seperti Kacaverse.
 ---
 
 # Stickman 3D
 
-Karakter digambar 2D (kartu bertebal) dengan animasi wajah halus: kedip acak, alis, bibir mengikuti ucapan, gerak tangan, napas. Latar/map-nya 3D sungguhan dengan kamera bergerak, jadi ada efek paralaks.
+Karakter avatar blok 3D ala Roblox (kepala kotak, badan, tangan, kaki) dengan animasi wajah halus: kedip acak, alis, bibir mengikuti ucapan, gerak tangan, napas. Latar/map-nya 3D sungguhan dengan kamera bergerak, jadi ada efek paralaks.
 
 Mesin render gratis: Three.js + Chrome headless + FFmpeg + Edge-TTS. Model tidak perlu menggambar apa pun, cukup menulis naskah JSON.
 
@@ -19,8 +19,9 @@ Mesin render gratis: Three.js + Chrome headless + FFmpeg + Edge-TTS. Model tidak
 ## Aturan naskah
 - Jangan ubah `scene.js`, `scene.html`, `render.js`. Hanya tulis JSON.
 - Field atas: `merek`, `judulSeri`, `penutup`, `latar` (bawaan), `tokoh[]`, `adegan[]`.
-- Tokoh: `id`, `baju`, `rambut` (warna hex), `gaya` (pendek/kuncir/jambul/kerudung), `suara` (id-ID-ArdiNeural pria, id-ID-GadisNeural wanita).
-- Adegan: `teks` (maks 12 kata, satu kalimat), `potong[]` (2-3 potongan kamera per adegan supaya dinamis), opsional `latar` (kelas/kamar/luar/malam/kantor), `tokoh[]`, `bicara` (id tokoh) atau `narator:true`, `ekspresi`.
+- Tokoh: tetap di semua cerita, didefinisikan di `tokoh.json` (raka, sari, pak-darman, bu-lastri). Jangan buat tokoh baru; pakai id itu saja. Format tokoh: `id`, `baju`, `rambut`, `kulit`, `celana` (hex), `gaya` (pendek/kuncir/jambul/kerudung), `suara`.
+- Cerita bersambung: tiap cerita (maks 10 part) punya genre/konflik berbeda tetapi melanjutkan dunia dan akibat cerita sebelumnya; ringkasan disimpan di `cerita/saga.json`.
+- Adegan: `teks` (maks 12 kata, satu kalimat), `potong[]` (2-3 potongan kamera per adegan supaya dinamis), opsional `latar` (kelas/kamar/luar/malam/kantor/desa/cafe/kolam/taman), `tokoh[]`, `bicara` (id tokoh) atau `narator:true`, `ekspresi`.
 - Potongan: `shot` (dekat/sedang/lebar/samping/kertas), `ekspresi` (biasa/senang/kaget/sedih/marah/gugup/pusing).
 - Efek per potongan: `banner:"TEKS"`, `meter:{label,dari,ke}`, `jam:"00:59"`, `tanya:true`, `abu:true`, `merah:true`.
 - Shot `kertas` butuh `kertas:{judul,baris[],cap}`.
@@ -28,4 +29,4 @@ Mesin render gratis: Three.js + Chrome headless + FFmpeg + Edge-TTS. Model tidak
 - Hanya nilai yang tertulis di atas yang valid; validator menolak selain itu.
 
 ## Keterbatasan
-Karakter tidak berjalan dan tubuhnya tidak berputar (hanya kartu 2D yang menghadap kamera). Bibir mengikuti ritme ucapan, belum sinkron dengan suku kata asli. Set: kelas, kamar, luar, malam. Edge-TTS tidak resmi, kadang putus (sudah ada percobaan ulang).
+Karakter tidak berjalan (berdiri dengan napas, goyang, gerak tangan dan kepala). Bibir mengikuti ritme ucapan, belum sinkron dengan suku kata asli. Set: kelas, kamar, luar, malam, kantor, desa, cafe, kolam, taman. Edge-TTS tidak resmi, kadang putus (sudah ada percobaan ulang).

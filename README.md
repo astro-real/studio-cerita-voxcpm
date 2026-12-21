@@ -1,7 +1,7 @@
 # Studio Cerita (skill stickman-3d)
 
 Dijalankan manual (tombol Run workflow): riset (Google News) -> naskah (FreeModel) -> video + file txt (caption, deskripsi, hashtag).
-Avatar blok 3D ala Roblox di dunia 3D (kantor, desa, cafe, kolam, taman), tokoh tetap di `tokoh.json`, cerita bersambung lewat `cerita/saga.json`. Upload ke media sosial dilakukan manual.
+Karakter 2D di dunia 3D realistis (model GLB dari Forma, bayangan, langit; kantor, desa, cafe, kolam, taman), tokoh tetap di `tokoh.json`, cerita bersambung lewat `cerita/saga.json`. Upload ke media sosial dilakukan manual.
 
 Satu cerita tamat di Part 10, lalu otomatis ganti cerita baru.
 Mau ganti cerita sekarang: hapus semua file di folder cerita/.

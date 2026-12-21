@@ -138,7 +138,7 @@ async function elevenlabs(teks, tokoh, keluar) {
   const server = http.createServer((q, s) => {
     const p = path.join(akar[0], path.normalize(q.url.split('?')[0]));
     if (!p.startsWith(akar[0]) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { s.statusCode = 404; return s.end(); }
-    s.setHeader('content-type', p.endsWith('.js') ? 'text/javascript' : 'text/html; charset=utf-8');
+    s.setHeader('content-type', p.endsWith('.js') ? 'text/javascript' : p.endsWith('.glb') ? 'model/gltf-binary' : p.endsWith('.json') ? 'application/json' : 'text/html; charset=utf-8');
     fs.createReadStream(p).pipe(s);
   });
   await new Promise(r => server.listen(0, '127.0.0.1', r));

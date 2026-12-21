@@ -1,11 +1,11 @@
 ---
 name: stickman-3d
-description: Membuat video cerita pendek vertikal 9:16 dengan avatar blok 3D ala Roblox di dunia 3D (kantor, desa, cafe, kolam, taman), wajah beranimasi halus, teks kata-demi-kata dari naskah JSON, lengkap dengan suara. Pakai saat pengguna minta video stickman 3d, cerita kartun, atau video seperti Kacaverse.
+description: Membuat video cerita pendek vertikal 9:16 dengan karakter 2D di dunia 3D realistis (model GLB buatan Forma, bayangan, langit; lokasi kantor, desa, cafe, kolam, taman), wajah beranimasi halus, teks kata-demi-kata dari naskah JSON, lengkap dengan suara. Pakai saat pengguna minta video stickman 3d, cerita kartun, atau video seperti Kacaverse.
 ---
 
 # Stickman 3D
 
-Karakter avatar blok 3D ala Roblox (kepala kotak, badan, tangan, kaki) dengan animasi wajah halus: kedip acak, alis, bibir mengikuti ucapan, gerak tangan, napas. Latar/map-nya 3D sungguhan dengan kamera bergerak, jadi ada efek paralaks.
+Karakter 2D (digambar di kanvas, berdiri di dunia 3D sebagai kartu bertebal) dengan animasi wajah halus: kedip acak, alis, bibir mengikuti ucapan, gerak tangan, napas. Latar/map-nya 3D realistis (model di `dunia/glb`, dibuat ulang dengan `node dunia/bangun.js`) dengan kamera bergerak, jadi ada efek paralaks.
 
 Mesin render gratis: Three.js + Chrome headless + FFmpeg + Edge-TTS. Model tidak perlu menggambar apa pun, cukup menulis naskah JSON.
 

@@ -11,5 +11,8 @@
     "msedge-tts": "^2",
     "puppeteer": "^26.2.0",
     "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "forma-3d": "^0.4.6"
   }
 }

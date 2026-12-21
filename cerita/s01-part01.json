@@ -1,0 +1,309 @@
+{
+  "namaSeri": "Lomba Ayam Emas",
+  "merek": "ASTRO CERITA",
+  "judulSeri": "LOMBA AYAM EMAS",
+  "penutup": "PART 1 • BERSAMBUNG",
+  "judul": "Ayam Emas Hilang",
+  "latar": "desa",
+  "tokoh": [
+    {
+      "id": "raka",
+      "peran": "pemuda 20-an, ceroboh tapi berani, tokoh utama",
+      "baju": "#ff7a45",
+      "rambut": "#3b1f14",
+      "gaya": "jambul",
+      "suara": "id-ID-ArdiNeural",
+      "deskripsiSuara": "Young Indonesian man, energetic, slightly panicky, expressive"
+    },
+    {
+      "id": "sari",
+      "peran": "gadis 20-an berhijab, cerdas dan tenang, sahabat Raka",
+      "baju": "#8e6bd8",
+      "rambut": "#2a9d8f",
+      "gaya": "kerudung",
+      "suara": "id-ID-GadisNeural",
+      "deskripsiSuara": "Young Indonesian woman, calm, smart, warm and clear voice"
+    },
+    {
+      "id": "pak-darman",
+      "peran": "bapak 50-an, kepala desa sekaligus bos kantor, berwibawa dan pelit",
+      "baju": "#2f6b3a",
+      "rambut": "#555555",
+      "gaya": "pendek",
+      "suara": "id-ID-ArdiNeural",
+      "deskripsiSuara": "Middle-aged Indonesian man, deep gruff authoritative voice, slow"
+    },
+    {
+      "id": "bu-lastri",
+      "peran": "ibu 40-an, pemilik cafe, cerewet tapi penyayang, tahu banyak gosip desa",
+      "baju": "#e75480",
+      "rambut": "#2a1a12",
+      "gaya": "kuncir",
+      "suara": "id-ID-GadisNeural",
+      "deskripsiSuara": "Middle-aged Indonesian woman, chatty, lively, slightly high-pitched"
+    }
+  ],
+  "adegan": [
+    {
+      "latar": "desa",
+      "teks": "Ayam emas lomba desa hilang semalam dari kandang Pak Darman.",
+      "tokoh": [
+        "raka"
+      ],
+      "bicara": "raka",
+      "ekspresi": "kaget",
+      "potong": [
+        {
+          "shot": "lebar",
+          "ekspresi": "kaget",
+          "efek": {
+            "banner": "AYAM EMAS HILANG!"
+          }
+        },
+        {
+          "shot": "dekat",
+          "ekspresi": "kaget"
+        },
+        {
+          "shot": "samping",
+          "ekspresi": "biasa",
+          "efek": {
+            "abu": true
+          }
+        }
+      ]
+    },
+    {
+      "latar": "kantor",
+      "teks": "Jangan sebar berita ini, tamu kota datang siang nanti!",
+      "tokoh": [
+        "pak-darman"
+      ],
+      "bicara": "pak-darman",
+      "ekspresi": "marah",
+      "potong": [
+        {
+          "shot": "sedang",
+          "ekspresi": "marah"
+        },
+        {
+          "shot": "kertas",
+          "ekspresi": "biasa",
+          "efek": {
+            "kertas": {
+              "judul": "PENGUMUMAN LOMBA",
+              "baris": [
+                "Hadiah uang tunai 10 juta",
+                "Tamu kota jadi juri utama",
+                "Kandang ayam dijaga ketat"
+              ],
+              "cap": "DESA SUKAMAJU"
+            }
+          }
+        },
+        {
+          "shot": "dekat",
+          "ekspresi": "gugup",
+          "efek": {
+            "meter": {
+              "label": "AMARAH WARGA",
+              "dari": 20,
+              "ke": 90
+            }
+          }
+        }
+      ]
+    },
+    {
+      "latar": "cafe",
+      "teks": "Malam tadi mobil hitam lewat dua kali depan kafe saya.",
+      "tokoh": [
+        "bu-lastri"
+      ],
+      "bicara": "bu-lastri",
+      "ekspresi": "senang",
+      "potong": [
+        {
+          "shot": "dekat",
+          "ekspresi": "senang"
+        },
+        {
+          "shot": "sedang",
+          "ekspresi": "biasa",
+          "efek": {
+            "abu": true
+          }
+        },
+        {
+          "shot": "dekat",
+          "ekspresi": "gugup",
+          "efek": {
+            "tanya": true
+          }
+        }
+      ]
+    },
+    {
+      "latar": "taman",
+      "teks": "Tidak ada jejak kaki, hanya bulu emas ini.",
+      "tokoh": [
+        "sari"
+      ],
+      "bicara": "sari",
+      "ekspresi": "biasa",
+      "potong": [
+        {
+          "shot": "dekat",
+          "ekspresi": "biasa",
+          "efek": {
+            "tanya": true
+          }
+        },
+        {
+          "shot": "sedang",
+          "ekspresi": "biasa"
+        },
+        {
+          "shot": "lebar",
+          "ekspresi": "kaget",
+          "efek": {
+            "abu": true
+          }
+        }
+      ]
+    },
+    {
+      "latar": "kolam",
+      "teks": "Kalau begitu aku periksa dasar kolam ini!",
+      "tokoh": [
+        "raka"
+      ],
+      "bicara": "raka",
+      "ekspresi": "senang",
+      "potong": [
+        {
+          "shot": "dekat",
+          "ekspresi": "senang"
+        },
+        {
+          "shot": "lebar",
+          "ekspresi": "kaget"
+        },
+        {
+          "shot": "samping",
+          "ekspresi": "gugup",
+          "efek": {
+            "meter": {
+              "label": "NYALI RAKA",
+              "dari": 40,
+              "ke": 95
+            }
+          }
+        }
+      ]
+    },
+    {
+      "latar": "kamar",
+      "teks": "Bulu ini ada di saku jaketku sejak pagi.",
+      "tokoh": [
+        "raka"
+      ],
+      "bicara": "raka",
+      "ekspresi": "pusing",
+      "potong": [
+        {
+          "shot": "dekat",
+          "ekspresi": "pusing",
+          "efek": {
+            "jam": "05:15"
+          }
+        },
+        {
+          "shot": "sedang",
+          "ekspresi": "gugup"
+        },
+        {
+          "shot": "lebar",
+          "ekspresi": "kaget",
+          "efek": {
+            "merah": true
+          }
+        }
+      ]
+    },
+    {
+      "latar": "luar",
+      "teks": "Sedan hitam tamu kota berhenti di depan balai desa.",
+      "tokoh": [
+        "pak-darman"
+      ],
+      "narator": true,
+      "ekspresi": "biasa",
+      "potong": [
+        {
+          "shot": "lebar",
+          "ekspresi": "biasa",
+          "efek": {
+            "banner": "TAMU KOTA TIBA"
+          }
+        },
+        {
+          "shot": "dekat",
+          "ekspresi": "kaget",
+          "efek": {
+            "jam": "12:00"
+          }
+        },
+        {
+          "shot": "samping",
+          "ekspresi": "gugup",
+          "efek": {
+            "abu": true
+          }
+        }
+      ]
+    },
+    {
+      "latar": "malam",
+      "teks": "Raka, foto di koper ini itu kandang kita tahun lalu.",
+      "tokoh": [
+        "sari",
+        "raka"
+      ],
+      "bicara": "sari",
+      "ekspresi": "kaget",
+      "potong": [
+        {
+          "shot": "dekat",
+          "ekspresi": "kaget",
+          "efek": {
+            "tanya": true
+          }
+        },
+        {
+          "shot": "kertas",
+          "ekspresi": "kaget",
+          "efek": {
+            "kertas": {
+              "judul": "FOTO LAMA",
+              "baris": [
+                "Kandang ayam emas",
+                "Tercatat tahun lalu",
+                "Ada sosok berbayang"
+              ],
+              "cap": "KOPER TAMU"
+            }
+          }
+        },
+        {
+          "shot": "lebar",
+          "ekspresi": "gugup",
+          "efek": {
+            "jam": "23:47",
+            "merah": true
+          }
+        }
+      ]
+    }
+  ]
+}
